@@ -27,37 +27,31 @@ We propose a paradigm shift from reactive monitoring to **predictive, network-aw
 
 ```mermaid
 graph TD
-    classDef source fill:#f9f9fa,stroke:#333,stroke-width:1px;
-    classDef agent fill:#e1f5fe,stroke:#0288d1,stroke-width:2px;
-    classDef crypto fill:#e8f5e9,stroke:#388e3c,stroke-width:2px;
-    classDef core fill:#fff3e0,stroke:#f57c00,stroke-width:2px;
-    classDef action fill:#ffebee,stroke:#d32f2f,stroke-width:2px;
-
-    Client[Tier 1 Supplier Uploads 340 Invoices]:::source --> API[Ingestion API]:::core
+    Client["Tier 1 Supplier Uploads 340 Invoices"] --> API["Ingestion API"]
     
     subgraph Multi-Agent LLM Orchestration
-        API --> Orchestrator[Orchestrator Agent<br/>Context-Aware Decomposition]:::agent
-        Orchestrator <--> DV[Data Validation Agent<br/>OCR & Metadata Formatting]:::agent
-        Orchestrator <--> EI[External Intelligence Agent<br/>External API Queries]:::agent
-        Orchestrator <--> NA[Network Analytics Agent<br/>Topology Mapping]:::agent
-        Orchestrator <--> QA[QA & Compliance Agent<br/>Bias check & XAI Audit]:::agent
+        API --> Orchestrator["Orchestrator Agent<br/>(Context-Aware Decomposition)"]
+        Orchestrator <--> DV["Data Validation Agent<br/>(OCR & Metadata Formatting)"]
+        Orchestrator <--> EI["External Intelligence Agent<br/>(External API Queries)"]
+        Orchestrator <--> NA["Network Analytics Agent<br/>(Topology Mapping)"]
+        Orchestrator <--> QA["QA & Compliance Agent<br/>(Bias Check & XAI Audit)"]
     end
 
     %% External Connections
-    EI <-->|GSTIN / HSN Verification| GSTN[Indian DPI: GSTN & IRP Portal]:::source
-    EI <-->|Fraud Analytics| BIFA[DGARM BIFA Analytics]:::source
+    EI <-->|GSTIN / HSN Verification| GSTN["Indian DPI: GSTN & IRP Portal"]
+    EI <-->|Fraud Analytics| BIFA["DGARM BIFA Analytics"]
 
     %% Security & GNN
     subgraph Cryptographic & Graph Intelligence
-        DV ----> Fingerprint[Cryptographic Hashing]:::crypto
-        Fingerprint --> ZKP[Zero-Knowledge Proofs Engine]:::crypto
-        ZKP <--> TReDS[TReDS Cross-Lender Registry]:::source
+        DV ----> Fingerprint["Cryptographic Hashing"]
+        Fingerprint --> ZKP["Zero-Knowledge Proofs Engine"]
+        ZKP <--> TReDS["TReDS Cross-Lender Registry"]
         
-        NA <--> GNN[Spatial-Temporal GNN<br/>Circular Trading / Spike Detection]:::crypto
+        NA <--> GNN["Spatial-Temporal GNN<br/>(Circular Trading / Spikes)"]
     end
     
-    QA --> Dashboard[Explainable AI Dashboard<br/>SHAP / LIME Plain-Language Summaries]:::core
-    Dashboard --> Block[Halt Disbursement & Generate SAR Report]:::action
+    QA --> Dashboard["Explainable AI Dashboard<br/>(SHAP / LIME Plain-Language)"]
+    Dashboard --> Block["Halt Disbursement & Generate SAR Report"]
 ```
 
 ---
